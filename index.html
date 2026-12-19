@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -46,6 +46,64 @@
 </div></section>
 </main>
 <button id="jump" class="jump" hidden><span>View bill</span><b id="jumpTotal">₹0.00</b></button>
+<div id="toast" role="status" hidden></div>
+<script src="script.js" defer></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#126b5b">
+<title>Dairy Bill • Quick Billing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="logo"><svg width="27" height="30" viewBox="0 0 28 32" fill="none" aria-hidden="true"><path d="M9 3h10v5l4 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V14l4-6V3Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 8h10M5 18h18M10 23h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><h1>Dairy Bill</h1><p>Quick billing • WhatsApp sharing</p></div></header>
+<main>
+<section class="panel daily">
+<div class="section">
+<div class="eyebrow">Daily account</div><h2>Aaj ka hisaab</h2>
+<p class="sub" id="dayLabel"></p>
+<div class="dailygrid">
+<div class="stat"><label>Aaj ka total bill</label><strong id="dayTotal">₹0.00</strong><small>Saved bills + current bill</small></div>
+<div class="stat"><label for="previous">Previous balance</label><input id="previous" class="field" type="number" step="0.01" inputmode="decimal" placeholder="0"><small>Pichla baaki</small></div>
+<div class="stat"><label for="received">Aaj received</label><input id="received" class="field" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><small>Aaj ka total payment</small></div>
+<div class="stat result"><label>Ab total balance</label><strong id="dayBalance">₹0.00</strong><small id="dayFormula">Previous + bills − received</small></div>
+</div>
+<p class="sub">Aaj received mein poore din ka payment manually enter karein. Bill ka amount received yahan automatically add nahi hota.</p>
+<details id="history" hidden><summary>Saved bills today</summary><div id="historyList"></div></details>
+</div></section>
+<section class="panel">
+<div class="section"><div class="eyebrow">Product catalogue</div><h2>Select items</h2><p class="sub">Choose a list, then use + and − to set quantities.</p>
+<div class="tabs" role="group" aria-label="Catalogue view"><button class="btn" id="litreTab">Option 1 · Standard</button><button class="btn active" id="brandTab">Option 2 · Brand</button></div>
+<div class="brands" id="brands" role="group" aria-label="Filter by brand"></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search items…" aria-label="Search items"><button id="edit" class="btn">Edit rates</button></div>
+<button id="showAdd" class="btn" hidden style="margin-top:10px">+ Add item</button>
+<form id="addForm" hidden><label for="newName">Item name</label><input id="newName" class="field" required maxlength="80" placeholder="Product name"><label for="newPrice">Rate (₹)</label><input id="newPrice" class="field" type="number" min="0" max="999999" step="0.01" required placeholder="0.00"><button class="btn" type="submit">Save item</button></form>
+</div>
+<div id="products" class="list"></div>
+</section>
+<section class="panel billpanel" id="billPanel">
+<div class="billhead"><div class="eyebrow">Current order</div><h2>Bill summary</h2><p id="count" class="sub">0 items selected</p></div>
+<div class="billbody"><div id="bill"></div><div id="brandTotals" hidden></div>
+<div class="total"><span>Total</span><b id="total">₹0.00</b></div>
+<label for="opening">Previous balance (₹)</label><input id="opening" class="field" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Enter previous balance">
+<label for="paid" style="margin-top:12px">Amount received (₹)</label><input id="paid" class="field" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Enter amount">
+<div class="balance" id="balance"><span id="balanceLabel">Final balance</span><b id="balanceValue">₹0.00</b></div>
+<p class="sub">Items total + previous balance − amount received</p>
+<button class="share" id="share" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="m9 7.5 1.5 3-1 1.2a8 8 0 0 0 3 3l1.4-1 2.7 1.3c-.3 1.5-1.2 2-2.3 1.8-3.7-.8-7.4-4.6-7.4-7.5 0-1 .8-1.8 2.1-1.8Z" stroke-linejoin="round"/></svg> Share on WhatsApp</button>
+<button class="btn savebill" id="saveBill" disabled>Save bill &amp; start new</button>
+<div class="actions"><button class="btn" id="copy" disabled>Copy bill</button><button class="btn" id="reset" disabled>Clear draft</button></div>
+<button class="btn savebill" id="viewBill" disabled>View bill</button>
+<p class="note">Rates and current bill are saved on this device when browser storage is available.</p>
+</div></section>
+</main>
+<button id="jump" class="jump" hidden><span>View bill</span><b id="jumpTotal">₹0.00</b></button>
+<dialog id="preview"><div class="previewhead"><h2>Bill preview</h2><button class="btn" id="closePreview">Close</button></div><div id="previewBody"></div><button class="share" id="previewShare">Share on WhatsApp</button></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="script.js" defer></script>
 </body>
